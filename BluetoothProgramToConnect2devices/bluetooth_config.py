@@ -34,3 +34,8 @@ PLATFORM = platform.system().lower()  # 'linux', 'windows', 'darwin', etc.
 # Bluetooth Service UUID (for SPP profile)
 BLUETOOTH_SPP_UUID = "00001101-0000-1000-8000-00805F9B34FB"
 
+# Target Device Filter
+# If set, will only attempt to connect to devices whose advertised name matches this (case-insensitive)
+TARGET_DEVICE_NAME = "zoro"
+TARGET_NAME_STRICT = True  # If True: exact match; If False: substring match
+

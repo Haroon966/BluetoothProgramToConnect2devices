@@ -62,8 +62,24 @@ class BluetoothManager:
                 )
                 
                 for addr, name in nearby_devices:
-                    devices.append((name, addr))
-                    print(f"Found: {name} ({addr})")
+                    # Normalize name for filtering
+                    try:
+                        name_str = name or ""
+                    except Exception:
+                        name_str = ""
+
+                    # Apply target name filter if configured
+                    if bluetooth_config.TARGET_DEVICE_NAME:
+                        target = bluetooth_config.TARGET_DEVICE_NAME
+                        if bluetooth_config.TARGET_NAME_STRICT:
+                            if name_str.lower() != target.lower():
+                                continue
+                        else:
+                            if target.lower() not in name_str.lower():
+                                continue
+
+                    devices.append((name_str, addr))
+                    print(f"Found: {name_str} ({addr})")
                 
             except Exception as e:
                 print(f"Error scanning for devices: {e}")
@@ -98,7 +114,17 @@ class BluetoothManager:
                         # Try to get services to check if device is accessible
                         services = bt.find_service(address=addr)
                         if services:
-                            paired.append((name, addr))
+                            # Apply target name filter if configured
+                            name_str = (name or "")
+                            if bluetooth_config.TARGET_DEVICE_NAME:
+                                target = bluetooth_config.TARGET_DEVICE_NAME
+                                if bluetooth_config.TARGET_NAME_STRICT:
+                                    if name_str.lower() != target.lower():
+                                        continue
+                                else:
+                                    if target.lower() not in name_str.lower():
+                                        continue
+                            paired.append((name_str, addr))
                     except:
                         pass
                         

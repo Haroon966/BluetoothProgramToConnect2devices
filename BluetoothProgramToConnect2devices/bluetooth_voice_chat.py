@@ -107,6 +107,8 @@ class BluetoothVoiceChat:
             print("  1. One device should start FIRST (will act as server/listener)")
             print("  2. Second device starts LATER (will connect as client)")
             print("  3. Or use 'auto' mode which tries both (may need timing)")
+            if getattr(bluetooth_config, 'TARGET_DEVICE_NAME', None):
+                print(f"  Target device name filter is enabled: '{bluetooth_config.TARGET_DEVICE_NAME}'")
             print()
             
             if bluetooth_config.AUTO_CONNECT_ENABLED:
