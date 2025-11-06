@@ -1,0 +1,29 @@
+# Bluetooth Audio Communication Dependencies
+
+# Audio Processing
+PyAudio>=0.2.14
+
+# Bluetooth (Linux)
+# PERMANENT FIX: Install directly from GitHub (has fix for Python 3.12+)
+# This is the recommended approach - installs the fixed version directly
+git+https://github.com/pybluez/pybluez.git#egg=pybluez
+
+# Alternative installation methods (if above doesn't work):
+# 
+# Option 1: Install from patched GitHub repository manually
+# git clone https://github.com/pybluez/pybluez.git
+# cd pybluez
+# sed -i 's/use_2to3=True/# use_2to3=True/' setup.py
+# pip install .
+#
+# Option 2: Install using pip with --no-build-isolation (temporary workaround)
+# pip install pybluez --no-build-isolation
+#
+# Option 3: Use pybluez2 (alternative maintained fork)
+# pip install pybluez2
+# Note: If using pybluez2, update bluetooth_manager.py import to: import bluetooth2 as bt
+
+# Note: For Windows, Bluetooth support may require additional setup
+# Windows users may need to use alternative libraries or enable
+# Bluetooth sockets through system APIs
+
